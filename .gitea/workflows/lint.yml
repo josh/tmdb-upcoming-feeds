@@ -28,3 +28,6 @@ jobs:
 
       - name: go vet
         run: go vet ./...
+
+      - name: go fix
+        run: go fix -diff ./...
