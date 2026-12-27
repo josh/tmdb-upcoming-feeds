@@ -162,8 +162,7 @@ func (c *tmdbClient) getJSON(url string, v any) error {
 	req.Header.Set("Accept", "application/json")
 	resp, err := httpClient.Do(req)
 	if err != nil {
-		var ue *neturl.Error
-		if errors.As(err, &ue) {
+		if ue, ok := errors.AsType[*neturl.Error](err); ok {
 			err = ue.Err
 		}
 		return fmt.Errorf("GET %s: %w", url, err)
